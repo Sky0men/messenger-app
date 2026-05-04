@@ -6,6 +6,8 @@ from fastapi.staticfiles import StaticFiles
 from loguru import logger
 
 from app.auth.router import router as router_auth
+from app.messages.router import router as router_messages
+from app.tasks.router import router as router_tasks
 
 
 @asynccontextmanager
@@ -28,8 +30,6 @@ def create_app() -> FastAPI:
         description=(
             "Стартовая сборка с интегрированной SQLAlchemy 2 для разработки FastAPI приложений с продвинутой "
             "архитектурой, включающей авторизацию, аутентификацию и управление ролями пользователей.\n\n"
-            "**Автор проекта**: Яковенко Алексей\n"
-            "**Telegram**: https://t.me/PythonPathMaster"
         ),
         version="1.0.0",
         lifespan=lifespan,
@@ -65,14 +65,14 @@ def register_routers(app: FastAPI) -> None:
     @root_router.get("/", tags=["root"])
     def home_page():
         return {
-            "message": "Добро пожаловать! Проект создан для сообщества 'Легкий путь в Python'.",
-            "community": "https://t.me/PythonPathMaster",
-            "author": "Яковенко Алексей"
+            "message": "Добро пожаловать!",
         }
 
     # Подключение роутеров
     app.include_router(root_router, tags=["root"])
     app.include_router(router_auth, prefix='/auth', tags=['Auth'])
+    app.include_router(router_messages, prefix='/messages', tags=['Messages'])
+    app.include_router(router_tasks, prefix='/tasks', tags=['Tasks'])
 
 
 # Создание экземпляра приложения

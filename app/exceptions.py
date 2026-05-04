@@ -12,6 +12,11 @@ UserNotFoundException = HTTPException(
     detail='Пользователь не найден'
 )
 
+TaskNotFoundException = HTTPException(
+    status_code=status.HTTP_404_NOT_FOUND,
+    detail='Задача не найдена'
+)
+
 # Отсутствует идентификатор пользователя
 UserIdNotFoundException = HTTPException(
     status_code=status.HTTP_404_NOT_FOUND,

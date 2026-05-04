@@ -43,3 +43,8 @@ Thumbs.db
 # Игнорирование специфичных для ОС файлов
 *.bak
 *~
+
+# Local SQLite leftovers from the old database setup
+data/*.sqlite
+data/*.sqlite3
+data/*.db
