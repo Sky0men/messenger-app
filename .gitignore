@@ -48,3 +48,6 @@ Thumbs.db
 data/*.sqlite
 data/*.sqlite3
 data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
+backend/data/*.db
